@@ -1,0 +1,26 @@
+
+name: Archive Main Automatically
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Backup main to archive
+        run: |
+          git push origin HEAD:refs/heads/archive --force
